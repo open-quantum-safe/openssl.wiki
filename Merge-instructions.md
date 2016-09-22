@@ -1,0 +1,6 @@
+To sync this fork with the upstream OpenSSL repository:
+
+- Have a clean copy of the repository on the intended branch (`OpenSSL_1_0_2-stable`)
+- `git merge openssl/OpenSSL_1_0_2-stable`
+- Test the merged source code (configure, build, test)
+- Sync the local repository with GitHub
