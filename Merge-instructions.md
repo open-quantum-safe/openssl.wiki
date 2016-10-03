@@ -4,3 +4,7 @@ To sync this fork with the upstream OpenSSL repository:
 - `git merge openssl/OpenSSL_1_0_2-stable`
 - Test the merged source code (configure, build, test)
 - Sync the local repository with GitHub
+
+To sync this repository's liboqs submodule with the main repository:
+
+- `git submodule update --remote --merge`
