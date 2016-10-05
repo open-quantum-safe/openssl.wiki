@@ -7,4 +7,4 @@ To sync this fork with the upstream OpenSSL repository:
 
 To sync this repository's liboqs submodule with the main repository:
 
-- `git submodule update --remote --merge`
+- `git subtree pull --prefix vendor/liboqs https://github.com/open-quantum-safe/liboqs.git master --squash`
