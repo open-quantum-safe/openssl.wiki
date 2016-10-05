@@ -5,6 +5,6 @@ To sync this fork with the upstream OpenSSL repository:
 - Test the merged source code (configure, build, test)
 - Sync the local repository with GitHub
 
-To sync this repository's liboqs submodule with the main repository:
+To sync this repository's liboqs submodule with the main repository: (see https://developer.atlassian.com/blog/2015/05/the-power-of-git-subtree/)
 
 - `git subtree pull --prefix vendor/liboqs https://github.com/open-quantum-safe/liboqs.git master --squash`
