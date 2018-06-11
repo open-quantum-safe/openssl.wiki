@@ -27,9 +27,15 @@ Download [apache](http://httpd.apache.org/), [apr and apr-util](http://apr.apach
 * `cd ..`
 
 ## Build apache
+Apache needs to be patched to support OpenSSL 1.1.1 and TLS 1.3. Using the text from the section "Apache patch" below, create a file `httpd-2.4.33-tls1.3.patch` and copy it to httpd-2.4.33.
+
 * Make sure you have all the package dependencies: bison, flex, libexpat1-dev, libpcre3-dev (sudo apt-get install ...)
-* Apply TLS 1.3 patch (TODO)
-* `./configure --prefix=/opt/httpd --with-included-apr --enable-ssl --with-ssl=/opt/openssl --enable-ssl-staticlib-deps --enable-mods-static=ssl [--enable-debugger-mode]`
+* Apply TLS 1.3 patch:
+    * `cd httpd-2.4.33`
+    * `patch -p1 < httpd-2.4.33-tls1.3.patch`
+    * `cd ..`
+* `./configure --prefix=/opt/httpd --with-included-apr --enable-ssl --with-ssl=/opt/openssl --enable-ssl-staticlib-deps --enable-mods-static=ssl`
+    * For debug, add `--enable-debugger-mode`
 * `make`
 * `sudo make install`
 
@@ -46,14 +52,80 @@ In /opt/httpd/conf/extra/httpd-ssl.conf
 * Make sure Apache listens to the port you want: `Listen 443`
 * Make sure TLSv1.3 is specified: `SSLProtocol TLSv1.3`
 * It's useful to set the FQDN to avoid warnings: `ServerName <yourdomain>:<port>`
-* Define the key and cert files (as many as you need): `SSLCertificateFile "/opt/httpd/conf/<alg>.crt"`and 
-`SSLCertificateKeyFile "/opt/httpd/conf/alg.key"`
+* Define the key and cert files (as many as you need):
+    * `SSLCertificateFile "/opt/httpd/conf/<alg>.crt"`
+    * `SSLCertificateKeyFile "/opt/httpd/conf/<alg>.key"`
 * Specify which curve to use (`<curve> = frodo, sike503`, etc.): `SSLOpenSSLConfCmd Curves <curve>`
 
 ## Start apache
-* To start: `/opt/httpd/bin/apachectl -f /opt/httpd/conf/httpd.conf [-X]`
+* To start: `/opt/httpd/bin/apachectl -f /opt/httpd/conf/httpd.conf`
+    * For debug, add `[-X]`
 * To stop: `sudo /opt/httpd/bin/apachectl -k stop`
 * To make sure it is running: `ps -A | grep httpd`
 
 ## Test the connection
 * `/opt/openssl/bin/openssl s_client -connect localhost:443`
+
+## Apache patch
+`diff -NarU 1 httpd-2.4.33/modules/ssl/mod_ssl.c httpd-2.4.33-tlsv1.3/modules/ssl/mod_ssl.c`  
+`--- httpd-2.4.33/modules/ssl/mod_ssl.c  2018-06-11 17:23:41.491203867 +0000`  
+`+++ httpd-2.4.33-tlsv1.3/modules/ssl/mod_ssl.c  2018-06-11 17:16:30.665836041 +0000`  
+`@@ -147,3 +147,3 @@`  
+` #ifdef HAVE_TLSV1_X`  
+`-#define SSL_PROTOCOLS SSLv3_PROTO_PREFIX "TLSv1|TLSv1.1|TLSv1.2"`  
+`+#define SSL_PROTOCOLS SSLv3_PROTO_PREFIX "TLSv1|TLSv1.1|TLSv1.2|TLSv1.3"`  
+` #else`  
+`diff -NarU 1 httpd-2.4.33/modules/ssl/ssl_engine_config.c httpd-2.4.33-tlsv1.3/modules/ssl/ssl_engine_config.c`  
+`--- httpd-2.4.33/modules/ssl/ssl_engine_config.c        2018-06-11 17:23:41.495203879 +0000`  
+`+++ httpd-2.4.33-tlsv1.3/modules/ssl/ssl_engine_config.c        2018-06-11 17:16:30.665836041 +0000`  
+`@@ -1439,2 +1439,5 @@`  
+`         }`  
+`+        else if (strcEQ(w, "TLSv1.3")) {`  
+`+            thisopt = SSL_PROTOCOL_TLSV1_3;`  
+`+        }`  
+` #endif`  
+`diff -NarU 1 httpd-2.4.33/modules/ssl/ssl_engine_init.c httpd-2.4.33-tlsv1.3/modules/ssl/ssl_engine_init.c`  
+`--- httpd-2.4.33/modules/ssl/ssl_engine_init.c  2018-06-11 17:23:41.495203879 +0000`  
+`+++ httpd-2.4.33-tlsv1.3/modules/ssl/ssl_engine_init.c  2018-06-11 17:16:30.665836041 +0000`  
+`@@ -569,2 +569,3 @@`  
+`                      (protocol & SSL_PROTOCOL_TLSV1_2 ? "TLSv1.2, " : ""),`  
+`+                    (protocol & SSL_PROTOCOL_TLSV1_3 ? "TLSv1.3, " : ""),`  
+` #endif`  
+`@@ -601,2 +602,7 @@`  
+`     }`  
+`+    else if (protocol == SSL_PROTOCOL_TLSV1_3) {`  
+`+        method = mctx->pkp ?`  
+`+            TLSv1_3_client_method() : /* proxy */`  
+`+            TLSv1_3_server_method();  /* server */`  
+`+    }`  
+` #endif`  
+`@@ -640,2 +646,6 @@`  
+`     }`  
+`+`  
+`+    if (!(protocol & SSL_PROTOCOL_TLSV1_3)) {`  
+`+        SSL_CTX_set_options(ctx, SSL_OP_NO_TLSv1_3);`  
+`+    }`  
+` #endif`  
+`@@ -644,3 +654,5 @@`  
+`     /* We first determine the maximum protocol version we should provide */`  
+`-    if (protocol & SSL_PROTOCOL_TLSV1_2) {`  
+`+    if (protocol & SSL_PROTOCOL_TLSV1_3) {`  
+`+        prot = TLS1_3_VERSION;`  
+`+    } else if (protocol & SSL_PROTOCOL_TLSV1_2) {`  
+`         prot = TLS1_2_VERSION;`  
+`@@ -665,2 +677,5 @@`  
+`      * but we do not allow holes between max and min */`  
+`+    if (prot == TLS1_3_VERSION && protocol & SSL_PROTOCOL_TLSV1_2) {`  
+`+        prot = TLS1_2_VERSION;`  
+`+    }`  
+`     if (prot == TLS1_2_VERSION && protocol & SSL_PROTOCOL_TLSV1_1) {`  
+`diff -NarU 1 httpd-2.4.33/modules/ssl/ssl_private.h httpd-2.4.33-tlsv1.3/modules/ssl/ssl_private.h`  
+`--- httpd-2.4.33/modules/ssl/ssl_private.h      2018-06-11 17:23:41.495203879 +0000`  
+`+++ httpd-2.4.33-tlsv1.3/modules/ssl/ssl_private.h      2018-06-11 17:16:30.665836041 +0000`  
+`@@ -374,4 +374,5 @@`  
+` #define SSL_PROTOCOL_TLSV1_2 (1<<4)`  
+`+#define SSL_PROTOCOL_TLSV1_3 (1<<5)`  
+` #define SSL_PROTOCOL_ALL   (SSL_PROTOCOL_BASIC| \`  
+`-                            SSL_PROTOCOL_TLSV1_1|SSL_PROTOCOL_TLSV1_2)`  
+`+                            SSL_PROTOCOL_TLSV1_1|SSL_PROTOCOL_TLSV1_2|SSL_PROTOCOL_TLSV1_3)`  
+` #else`  
