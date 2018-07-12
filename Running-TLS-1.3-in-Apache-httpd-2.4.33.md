@@ -1,4 +1,4 @@
-**THESE INSTRUCTIONS DO NOT CURRENTLY WORK. THE APACHE SERVER CAN ESTABLISH A SUCCESFUL TLS CONNECTION BUT FAILS TO DELIVER CONTENT OVER HTTPS.**
+**7/12/2018 NOTE: THESE INSTRUCTIONS DO NOT CURRENTLY WORK. THE APACHE SERVER CAN ESTABLISH A SUCCESFUL TLS CONNECTION BUT FAILS TO DELIVER CONTENT OVER HTTPS.**
 
 This page describes how to use TLS 1.3 with the PQC-enabled OpenSSL in Apache 2.4.33. This version of Apache doesn't currently support TLS 1.3, so a patch needs to be applied to enable this version of the protocol; see below. Currently, the OQS-master branch supports PQ key exchange in TLS 1.3, and [PR31](https://github.com/open-quantum-safe/openssl/pull/31) adds the PQ authentication; we use the latter in these instructions.
 
