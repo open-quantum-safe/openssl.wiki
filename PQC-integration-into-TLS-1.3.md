@@ -1,7 +1,7 @@
 
 TLS 1.3 provides many efficiency and security benefits over its predecessor. Although the final specification approved by the IETF doesn't support quantum-safe cryptography, it could be added with extensions thanks to TLS 1.3's  modular design.
 
-OpenSSL 1.1.1 (master branch) implements the protocol, although not completely. Our `OQS-master` branch provides an experimental integration of quantum-safe cryptography into TLS 1.3 key, supporting both PQC key exchange and authentication. 
+OpenSSL 1.1.1 (master branch) implements the protocol, although not completely. Our `OQS-OpenSSL_1_1_1-stable` branch provides an experimental integration of quantum-safe cryptography into TLS 1.3 key, supporting both PQC key exchange and authentication. 
 
 Key exchange and authentication have been integrated independently given the TLS 1.3 assumptions and the OpenSSL architecture.
 
