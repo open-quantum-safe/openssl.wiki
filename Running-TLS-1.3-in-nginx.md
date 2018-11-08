@@ -6,7 +6,6 @@ Assuming you are in `<PATH>`:
 * `git clone -b OQS-OpenSSL_1_1_1-stable https://github.com/open-quantum-safe/openssl.git`
 * `cd liboqs`
 * (look at the README.md to make sure you have all the prerequisites installed)
-* git checkout 67733d68405685c7a75ea4bffb06f1abb0bc3930
 * `autoreconf -i`
 * `./configure --prefix=<PATH>/openssl/oqs --enable-shared`
 * `make install`
