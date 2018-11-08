@@ -5,7 +5,7 @@ This page describes how to use TLS 1.3 with the PQC-enabled OpenSSL in Apache 2.
 # Install liboqs and openssl
 Assuming you are in `<PATH>`:
 * `git clone -b master https://github.com/open-quantum-safe/liboqs.git`
-* `git clone -b cp-OQS-master-add-pqc-auth https://github.com/christianpaquin/openssl.git`
+* `git clone -b OQS-OpenSSL_1_1_1-stable https://github.com/openquantumsafe/openssl.git`
 * `cd liboqs`
 * (look at the README.md to make sure you have all the prerequisites installed)
 * `autoreconf -i`
