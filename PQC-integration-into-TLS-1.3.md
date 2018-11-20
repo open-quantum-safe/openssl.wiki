@@ -19,4 +19,13 @@ Hybrid authentication is also supported. In that case, a classical and a PQC sig
 
 # Testing
 
-As described in the README.md, the TLS 1.3 integration can be tested using OpenSSL's `s_client` and `s_server` tools. The library can also be integrated into clients and servers supporting TLS 1.3, such as curl and nginx (see our [nginx wiki](https://github.com/open-quantum-safe/openssl/wiki/Running-TLS-1.3-in-nginx) page). The [OQS testing project](https://github.com/open-quantum-safe/testing) contains scripts to test various options.
+As described in the README.md, the TLS 1.3 integration can be tested using OpenSSL's `s_client` and `s_server` tools. For example, the following instructions will generate a hybrid ECDSA-P256 / qTESLA-I certificate and use it for hybrid authentication, while performing a ECDHE-P256 / SIKE503 hybrid key exchange:
+
+`apps/openssl req -x509 -new -newkey p256_qteslaI -keyout p256_qteslaI.key -out p256_qteslaI.crt -nodes -subj "/CN=oqstest" -days 365 -config apps/openssl.cnf`
+
+`apps/openssl s_server -cert p256_qteslaI.crt -key p256_qteslaI.key -HTTP -tls1_3 &`
+
+`apps/openssl s_client -curves p256-sike503 -connect localhost:4433`
+
+
+The library can also be integrated into clients and servers supporting TLS 1.3, such as curl and nginx (see our [nginx wiki](https://github.com/open-quantum-safe/openssl/wiki/Running-TLS-1.3-in-nginx) page). The [OQS testing project](https://github.com/open-quantum-safe/testing) contains scripts to test the various options.
