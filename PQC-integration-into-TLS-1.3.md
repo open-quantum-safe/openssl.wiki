@@ -17,6 +17,25 @@ For authentication, we follow the pattern of the ED25519/ED448 to integrate OQS'
 
 Hybrid authentication is also supported. In that case, a classical and a PQC signature are generated on the same data, and the resulting signatures are concatenated; the classical and PQC keys are also concatenated when serialized. The signed data is first hashed using the SHA-2 hash function matching the security level of the OQS scheme (SHA256 for L1, SHA384 for L2/L3, SHA512 for L4/L5) before being signed by the classical algorithm (which can't support arbitrarily long messages), and is passed directly to the OQS signature API. The hybrid scheme is identified as a new combo scheme with a unique NID. Currently, ECDSA-p256 and RSA3072 hybrids are supported with L1 OQS schemes, and ECDSA-p384 hybrids is supported with L3 schemes. For details, see the `oqs_meth.c` file. Various proposals have been made to define hybrid authentication for TLS 1.3 (see the [Transitioning to a Quantum-Resistant PKI](https://eprint.iacr.org/2017/460.pdf) paper for a summary), but we opted for this simpler option as a first step.
 
+We use the following private-use TLS 1.3 code points to identify the PQC and hybrid schemes:
+
+| Scheme | Code point |
+|--------|------------|
+| `picnicL1FS` | `0xfe00` |
+| `qteslaI` | `0xfe01` |
+| `qteslaIIIsize` | `0xfe02` |
+| `qteslaIIIspeed` | `0xfe03` |
+| `p256_picnicL1FS` | `0xfe04` |
+| `rsa3072_picnicL1FS` | `0xfe05 ` |
+| `p256_qteslaI` | `0xfe06` |
+| `rsa3072_qteslaI` | `0xfe07` |
+| `p384_qteslaIIIsize` | `0xfe08` |
+| `p384_qteslaIIIspeed` | `0xfe09` |
+
+
+
+
+
 # Testing
 
 As described in the README.md, the TLS 1.3 integration can be tested using OpenSSL's `s_client` and `s_server` tools. For example, the following instructions will generate a hybrid ECDSA-P256 / qTESLA-I certificate and use it for hybrid authentication, while performing a ECDHE-P256 / SIKE503 hybrid key exchange:
