@@ -1,4 +1,4 @@
-This page describes how to use TLS 1.3 with the PQC-enabled OpenSSL in nginx 1.15.0.
+This page describes how to use TLS 1.3 with the PQC-enabled OpenSSL in nginx 1.17.0.
 
 # Install liboqs and openssl
 Assuming you are in `<PATH>`:
@@ -15,11 +15,12 @@ Assuming you are in `<PATH>`:
 
 # Download and build nginx
 Download [nginx](http://nginx.org):
-* `wget http://nginx.org/download/nginx-1.15.0.tar.gz`
-* `tar zxvf nginx-1.15.0.tar.gz`
-* `cd nginx-1.15.0`
+* `wget http://nginx.org/download/nginx-1.17.0.tar.gz`
+* `tar zxvf nginx-1.17.0.tar.gz`
+* `cd nginx-1.17.0`
 * `./configure --prefix=/opt/nginx --with-http_ssl_module --with-openssl=/opt/openssl --without-http_gzip_module`
     * For debugging, add `--with-debug`
+    * If you get configure errors, make sure you have all the required dependencies (for example, `libpcre3-dev` needs to be installed from a clean Ubuntu 18.04 system.)
 * `make`
     * If you get openssl-related errors, edit `obj/Makefile` and make sure the paths to openssl are correct, comment out the openssl re-build, and add liboqs.a to linker along with libcrypto.a and libssl.a
 * `sudo make install`
