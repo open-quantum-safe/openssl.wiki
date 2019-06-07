@@ -7,7 +7,7 @@ Assuming you are in `<PATH>`:
 * `cd liboqs`
 * (look at the README.md to make sure you have all the prerequisites installed)
 * `autoreconf -i`
-* `./configure --prefix=<PATH>/openssl/oqs --enable-shared`
+* `./configure --prefix=<PATH>/openssl/oqs --enable-shared=no`
 * `make install`
 * `cd ../openssl`
 * `./config no-shared  --prefix=/opt/openssl --openssldir=/opt/openssl`
