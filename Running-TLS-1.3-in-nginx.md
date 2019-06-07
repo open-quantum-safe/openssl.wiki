@@ -34,6 +34,7 @@ Follow the [nginx instructions to setup HTTPS](http://nginx.org/en/docs/http/con
 In `/opt/nginx/conf/nginx.conf`:
 * Make sure `TLSv1.3` is specified in `ssl_protocols`
 * Make sure the right certificate is referenced in `ssl_certificate`
+* Specify the server KEX algorithm with the `ssl_ecdh_curve` option, using a valid openssl curve id.
 
 ## Start nginx
 * To start: `sudo /opt/nginx/sbin/nginx`
