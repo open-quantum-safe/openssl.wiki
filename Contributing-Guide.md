@@ -1,20 +1,23 @@
 ## Adding a key exchange algorithm
 
-The TLS 1.3 key exchange integration is done at the TLS layer (start looking in `ssl/statem/extensions_(clnt,srvr).c`). It would have been nice to integrate in the crypto EVP layer, but it wasn't possible given the asymmetric nature of the KEM API (genkey, encrypt, decrypt) and the lack of role context when the Diffie-Hellman EVP functions are invoked. 
+The TLS 1.3 key exchange integration is done at the TLS layer (start looking in `ssl/statem/extensions_(clnt,srvr).c`). It would be nice to integrate into the crypto EVP layer, but is not possible given the asymmetric nature of the KEM API (genkey, encrypt, decrypt) and the lack of role context when the Diffie-Hellman EVP functions are invoked. 
 
-We use a templating system to generate code related to the specific algorithms we have.  Adding a new key exchange algorithm from liboqs means simply adding metadata to `oqs_template/generate.yml`, then running `python3 oqs_template/generate.py`.
+We use a templating system to generate code to adds support for key exchange algorithms in OpenSSL. Adding a new key exchange algorithm from liboqs means simply adding algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein), then running `python3 oqs-template/generate.py`.
 
-## Adding an authentication mechanism
+## Adding an authentication algorithm
 
-To add a new algorithm <NEWALG> with OID <NEWOID>:
+We also use the templating system to generate code to adds support for authentication algorithms in OpenSSL. Adding a new authentication algorithm from liboqs is done as follows:
 
-1. Define `<NEWOID>` in `crypto/objects/objects.txt` and `crypto/objects/obj_xref.txt`, add `<NEWALG>` to `crypto/objects/obj_mac.num`, incrementing the last NID value, and run `make generate_crypto_objects` to re-generate objects-related files (`obj_dat.h`, `obj_mac.num`, `obj_mac.h`)
-2. Run `grep -r ADD_MORE_OQS_SIG_HERE` and add new code following the example of other OQS schemes.
+1. Add the algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein)
+2. Run `python3 oqs-template/generate.py`
+3. Run `make generate_crypto_objects` to re-generate the objects-related files (`obj_dat.h`, `obj_mac.num`, `obj_mac.h`)
 
-Lifecycle for OQS-OpenSSL\_1\_1\_1-stable
+Note that with respect to OID assignment, we prefer the use of the [1.3.9999](http://oid-info.com/get/1.3.9999) space. Moreover, be advised that the templating code sequentially assigns child OIDs, starting at 1, to an algorithm family by first numbering the quantum-safe variant, followed by the variant's hybrid pairings before moving on to the next variant quantum-safe variant. For example: `dilithium2`, is given the OID `1.3.9999.2.1`, `p256-dilithium2` the OID `1.3.9999.2.2`, `rsa3072-dilithium2` the OID `1.3.9999.2.3`, followed finally by the assignment of the OID `1.3.9999.2.4` to `dilithium4`. Note the order of the hybrid algorithms here: if `rsa3072` were specified before `p256` in `oqs-template/generate.yml`, `rsa3072-dilithium2` would be assigned the OID `1.3.9999.2.2`
+
+Lifecycle for OQS-OpenSSL\_1\_1\_1
 -----------------------------------------
 
-**Release cycle:** We aim to make releases of OQS-OpenSSL\_1\_1\_1-stable on a bi-monthly basis, either when there has been a new release of OpenSSL 1.1.1 or when we have made changes to our fork.
+**Release cycle:** We aim to make releases of OQS-OpenSSL\_1\_1\_1 on a bi-monthly basis, either when there has been a new release of OpenSSL 1.1.1 or when we have made changes to our fork.
 
 See the README.md files of [liboqs](https://github.com/open-quantum-safe/liboqs/blob/master/README.md) for information about the algorithm lifecycle within liboqs.
 
