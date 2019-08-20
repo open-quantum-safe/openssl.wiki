@@ -1,3 +1,5 @@
+# Contributing to OQS-OpenSSL-1_1_1
+
 ## Adding a key exchange algorithm
 
 The TLS 1.3 key exchange integration is done at the TLS layer (start looking in `ssl/statem/extensions_(clnt,srvr).c`). It would be nice to integrate into the crypto EVP layer, but is not possible given the asymmetric nature of the KEM API (genkey, encrypt, decrypt) and the lack of role context when the Diffie-Hellman EVP functions are invoked. 
