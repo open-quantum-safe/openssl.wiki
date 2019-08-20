@@ -16,7 +16,7 @@ We also use the templating system to generate code to adds support for authentic
 
 Note that with respect to OID assignment, we prefer the use of the [1.3.9999](http://oid-info.com/get/1.3.9999) space. Moreover, be advised that the templating code sequentially assigns child OIDs, starting at 1, to an algorithm family by first numbering the quantum-safe variant, followed by the variant's hybrid pairings before moving on to the next variant quantum-safe variant. For example: `dilithium2`, is given the OID `1.3.9999.2.1`, `p256-dilithium2` the OID `1.3.9999.2.2`, `rsa3072-dilithium2` the OID `1.3.9999.2.3`, followed finally by the assignment of the OID `1.3.9999.2.4` to `dilithium4`. Note the order of the hybrid algorithms here: if `rsa3072` were specified before `p256` in `oqs-template/generate.yml`, `rsa3072-dilithium2` would be assigned the OID `1.3.9999.2.2`
 
-Lifecycle for OQS-OpenSSL\_1\_1\_1
+Lifecycle
 -----------------------------------------
 
 **Release cycle:** We aim to make releases of OQS-OpenSSL\_1\_1\_1 on a bi-monthly basis, either when there has been a new release of OpenSSL 1.1.1 or when we have made changes to our fork.
