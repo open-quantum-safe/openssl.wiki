@@ -8,7 +8,7 @@ We use a templating system to generate code to adds support for key exchange alg
 
 ## Adding an authentication algorithm
 
-We also use the templating system to generate code to adds support for authentication algorithms in OpenSSL. Adding a new authentication algorithm from liboqs is done as follows:
+We also use the templating system to generate code that adds support for authentication algorithms in OpenSSL. Adding a new authentication algorithm from liboqs is done as follows:
 
 1. Add the algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein)
 2. Run `python3 oqs-template/generate.py`
