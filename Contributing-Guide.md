@@ -4,7 +4,11 @@
 
 The TLS 1.3 key exchange integration is done at the TLS layer (start looking in `ssl/statem/extensions_(clnt,srvr).c`). It would be nice to integrate into the crypto EVP layer, but is not possible given the asymmetric nature of the KEM API (genkey, encrypt, decrypt) and the lack of role context when the Diffie-Hellman EVP functions are invoked. 
 
-We use a templating system to generate code to adds support for key exchange algorithms in OpenSSL. Adding a new key exchange algorithm from liboqs means simply adding algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein), then running `python3 oqs-template/generate.py`.
+We use a templating system to generate code to adds support for key exchange algorithms in OpenSSL. Adding a new key exchange algorithm from liboqs means is as follows:
+
+1. Add the algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein)
+2. Run `python3 oqs-template/generate.py`
+3. Run `make generate_crypto_objects` to re-generate the object-related files (`obj_dat.h`, `obj_mac.num`, `obj_mac.h`)
 
 ## Adding an authentication algorithm
 
@@ -12,7 +16,7 @@ We also use the templating system to generate code that adds support for authent
 
 1. Add the algorithm metadata to `oqs-template/generate.yml` (following the conventions established therein)
 2. Run `python3 oqs-template/generate.py`
-3. Run `make generate_crypto_objects` to re-generate the objects-related files (`obj_dat.h`, `obj_mac.num`, `obj_mac.h`)
+3. Run `make generate_crypto_objects` to re-generate the object-related files (`obj_dat.h`, `obj_mac.num`, `obj_mac.h`)
 
 Note that with respect to OID assignment, we prefer the use of the [1.3.9999](http://oid-info.com/get/1.3.9999) space.
  
