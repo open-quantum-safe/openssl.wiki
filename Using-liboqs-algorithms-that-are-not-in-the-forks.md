@@ -1,4 +1,4 @@
-If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSH, it can still be used through either one of the two following methods:
+If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSL, it can still be used through either one of the two following methods:
 
 - [oqsdefault](#oqsdefault)
 - [Code Generation](#code-generation)
