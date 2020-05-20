@@ -5,9 +5,9 @@ If an algorithm is provided by liboqs but has not been listed as being supported
 
 ## oqsdefault
 
-liboqs can be configured at compile-time to use any of its algorithms as the "default" algorithm.  If OpenSSL 1.1.1 is told to use `oqs_kem_default` or `oqsdefault`, then it will respectively use whichever KEM or signature algorithm was set as the default in liboqs at compile time. Similarly if OpenSSL 1.0.2 is told to use `DEFAULT`, it will use whichever KEM as the default in liboqs at compile time. To set the default algorithm:
+liboqs can be configured at compile-time to use any of its algorithms as the "default" algorithm.  If OpenSSL 1.1.1 is told to use `oqs_kem_default` or `oqs_sig_default`, then it will respectively use whichever KEM or signature algorithm was set as the default in liboqs at compile time. To set the default algorithm:
 
-1. Follow instructions [here](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#oqs_kem_default) to compile liboqs with your preferred default algorithms.
+1. Follow the instructions to set [OQS_KEM_DEFAULT](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#OQS_KEM_DEFAULT) and [OQS_SIG_DEFAULT](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#OQS_SIG_DEFAULT) in liboqs and proceed to build the project.
 
 2. Recompile OpenSSL against the newly built liboqs as in the Quickstart section [here](https://github.com/open-quantum-safe/openssl#quickstart)
 
