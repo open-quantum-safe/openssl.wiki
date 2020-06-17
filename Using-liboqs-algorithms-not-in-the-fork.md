@@ -13,4 +13,10 @@ liboqs can be configured at compile-time to use any of its algorithms as the "de
 
 ## Code Generation
 
-The `oqs-template` folder contains a mechanism by which the code to add a new key-exchange or digital signature algorithm is automatically generated and inserted at the appropriate locations in the OpenSSL code base. If support for a new algorithm is required, the steps for adding it can be found in the [Contributing Guide](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide).
+The `oqs-template` folder contains a mechanism by which the code to add a new key-exchange or digital signature algorithm is automatically generated and inserted at the appropriate locations in the OpenSSL code base. 
+
+If support for a new algorithm/variant is required, add the algorithm to oqs-template/generate.yml, following the conventions by which the other algorithms have been specified. Then, proceed to step 2 [of this section](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide#adding-an-authentication-algorithm).
+
+If a signature algorithm variant that is disabled by default is to be enabled, simply change the `enable` value of that variant in `oqs-template/generate.yml` from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time. Then, proceed to step 2 [of this section](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide#adding-an-authentication-algorithm).
+
+
