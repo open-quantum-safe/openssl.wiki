@@ -1,4 +1,6 @@
-If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSL, it can still be used through either one of the two following methods:
+If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSL 1.1.1, it could mean that the algorithm is unsupported: consult [this wiki page](https://github.com/open-quantum-safe/openssl/wiki/Integrating-PQC-into-TLS-1.3) for more information.
+
+It could *also* mean that the algorithm simply hasn't been added to OQS-OpenSSL 1.1.1 yet. In that case, it can be added through one of the two following methods:
 
 - [oqsdefault](#oqsdefault)
 - [Code Generation](#code-generation)
