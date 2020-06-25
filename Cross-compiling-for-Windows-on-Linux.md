@@ -13,7 +13,7 @@ Then, get source code of this fork (`<OPENSSL_DIR>` is a directory of your choos
 	git clone --branch master https://github.com/open-quantum-safe/liboqs.git
 	cd liboqs
 	mkdir build && cd build
-	cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake -DCMAKE_INSTALL_PREFIX=<OPENSSL_DIR>/oqs ..
+	cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=../.CMake/toolchain_windows-amd64.cmake -DCMAKE_INSTALL_PREFIX=<OPENSSL_DIR>/oqs -DOQS_USE_CPU_EXTENSIONS=OFF ..
 	ninja
 	ninja install
 
