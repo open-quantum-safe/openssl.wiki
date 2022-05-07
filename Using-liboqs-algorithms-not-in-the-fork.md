@@ -1,17 +1,6 @@
 If an algorithm is provided by liboqs but has not been listed as being supported by OQS-OpenSSL 1.1.1, it could mean that the algorithm is unsupported: consult [this wiki page](https://github.com/open-quantum-safe/openssl/wiki/Integrating-PQC-into-TLS-1.3) for more information.
 
-It could *also* mean that the algorithm simply hasn't been added to OQS-OpenSSL 1.1.1 yet. In that case, it can be added through one of the two following methods:
-
-- [oqsdefault](#oqsdefault)
-- [Code Generation](#code-generation)
-
-## oqsdefault
-
-liboqs can be configured at compile-time to use any of its algorithms as the "default" algorithm.  If OpenSSL 1.1.1 is told to use `oqs_kem_default` or `oqs_sig_default`, then it will respectively use whichever KEM or signature algorithm was set as the default in liboqs at compile time. To set the default algorithm:
-
-1. Follow the instructions to set [OQS_KEM_DEFAULT](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#OQS_KEM_DEFAULT) and [OQS_SIG_DEFAULT](https://github.com/open-quantum-safe/liboqs/wiki/Customizing-liboqs#OQS_SIG_DEFAULT) in liboqs and proceed to build the project.
-
-2. Recompile OpenSSL against the newly built liboqs as in the Quickstart section [here](https://github.com/open-quantum-safe/openssl#quickstart)
+It could *also* mean that the algorithm simply hasn't been added to OQS-OpenSSL 1.1.1 yet. In that case, it can be added through by generating the required code:
 
 ## Code Generation
 
