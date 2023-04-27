@@ -8,6 +8,6 @@ The `oqs-template` folder contains a mechanism by which the code to add a new ke
 
 If support for a new algorithm/variant is required, add the algorithm to oqs-template/generate.yml, following the conventions by which the other algorithms have been specified. Then, proceed to step 2 [of this section](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide#adding-an-authentication-algorithm).
 
-If a signature algorithm variant that is disabled by default is to be enabled, simply change the `enable` value of that variant in `oqs-template/generate.yml` from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time. Then, proceed to step 2 [of this section](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide#adding-an-authentication-algorithm).
+If a signature algorithm variant that is disabled by default is to be enabled, simply change the `enable` value of that variant in `oqs-template/generate.yml` from `false` to `true`, keeping in mind that at most 64 variants can be enabled at a time (there are 9 non-post-quantum algorithms already used in OpenSSL 1.1.1 leaving room for up to 55 PQ algorithms). Then, proceed to step 2 [of this section](https://github.com/open-quantum-safe/openssl/wiki/Contributing-Guide#adding-an-authentication-algorithm).
 
 
